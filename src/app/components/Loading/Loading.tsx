@@ -1,6 +1,6 @@
 'use client'
 import { motion } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 
 interface LoadingScreenProps {
   onLoadingComplete: () => void;
@@ -24,102 +24,110 @@ export function LoadingScreen({ onLoadingComplete }: LoadingScreenProps) {
     return () => clearInterval(timer);
   }, [onLoadingComplete]);
 
+  const sparkles = useMemo(
+    () =>
+      [...Array(24)].map((_, i) => ({
+        left: `${(i * 41.3) % 100}%`,
+        top: `${(i * 67.7) % 100}%`,
+        size: 1 + ((i * 7) % 3),
+        duration: 2 + (i % 4),
+        delay: (i % 6) * 0.3,
+      })),
+    []
+  );
+
   return (
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
-      className="fixed inset-0 z-50 bg-gradient-to-br from-background via-blue-950/20 to-purple-950/20 flex items-center justify-center"
+      className="fixed inset-0 z-50 bg-[#0a0a0a] flex items-center justify-center overflow-hidden"
     >
-      {/* Animated background elements */}
+      {/* Ambient glow */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
-          animate={{ 
-            scale: [1, 1.2, 1],
-            rotate: [0, 180, 360],
-            opacity: [0.3, 0.6, 0.3]
-          }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl"
+          animate={{ scale: [1, 1.2, 1], opacity: [0.25, 0.45, 0.25] }}
+          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-1/3 left-1/3 w-96 h-96 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl"
         />
         <motion.div
-          animate={{ 
-            scale: [1.2, 1, 1.2],
-            rotate: [360, 180, 0],
-            opacity: [0.2, 0.5, 0.2]
-          }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-full blur-2xl"
+          animate={{ scale: [1.2, 1, 1.2], opacity: [0.15, 0.35, 0.15] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+          className="absolute bottom-1/3 right-1/3 w-80 h-80 translate-x-1/2 translate-y-1/2 bg-gradient-to-r from-cyan-500/15 to-blue-500/15 rounded-full blur-3xl"
         />
+
+        {/* Twinkling sparkles */}
+        {sparkles.map((s, i) => (
+          <motion.div
+            key={i}
+            className="absolute rounded-full bg-white"
+            style={{ left: s.left, top: s.top, width: s.size, height: s.size }}
+            animate={{ opacity: [0.1, 0.9, 0.1] }}
+            transition={{ duration: s.duration, repeat: Infinity, delay: s.delay, ease: 'easeInOut' }}
+          />
+        ))}
       </div>
 
-      <div className="relative z-10 text-center">
-        {/* Logo/Name Animation */}
+      <div className="relative z-10 text-center px-6">
+        {/* Rotating gradient ring with monogram */}
         <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="mb-12"
+          initial={{ opacity: 0, scale: 0.7 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="relative w-28 h-28 mx-auto mb-8"
         >
-          <h1 className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
-            Portfolio
-          </h1>
           <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: "100%" }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 mx-auto mt-4 rounded-full"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
+            className="absolute inset-0 rounded-full p-[2px]"
+            style={{
+              background:
+                'conic-gradient(from 0deg, transparent 0%, rgba(96,165,250,0.9) 20%, transparent 35%, rgba(168,85,247,0.9) 55%, transparent 70%, rgba(34,211,238,0.9) 88%, transparent 100%)',
+              WebkitMask:
+                'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))',
+              mask: 'radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))',
+            }}
           />
+          <div className="absolute inset-2 rounded-full bg-[#0f1018] border border-white/10 flex items-center justify-center shadow-[0_0_40px_rgba(96,165,250,0.15)]">
+            <span className="text-3xl font-semibold bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+              MJ
+            </span>
+          </div>
         </motion.div>
 
-        {/* Loading Animation */}
-        <div className="relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="mb-8"
-          >
-            <div className="w-80 h-2 bg-gray-800 rounded-full overflow-hidden mx-auto">
-              <motion.div
-                className="h-full bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 rounded-full"
-                style={{ width: `${progress}%` }}
-                transition={{ duration: 0.1 }}
-              />
-            </div>
-            <motion.p
-              animate={{ opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-              className="text-muted-foreground mt-4 text-lg"
-            >
-              Loading Monirul Portfolio ... {progress}%
-            </motion.p>
-          </motion.div>
+        {/* Name */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+        >
+          <h1 className="text-3xl md:text-4xl font-semibold bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+            Monirul islam
+          </h1>
+          <p className="text-muted-foreground text-sm mt-2 tracking-[0.2em] uppercase">
+            Full-Stack Developer
+          </p>
+        </motion.div>
 
-          {/* Floating elements */}
-          <div className="absolute inset-0 pointer-events-none">
-            {[...Array(6)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute w-4 h-4 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full"
-                style={{
-                  left: `${20 + i * 15}%`,
-                  top: `${30 + (i % 2) * 40}%`,
-                }}
-                animate={{
-                  y: [-20, 20, -20],
-                  opacity: [0.3, 1, 0.3],
-                  scale: [0.8, 1.2, 0.8],
-                }}
-                transition={{
-                  duration: 2 + i * 0.3,
-                  repeat: Infinity,
-                  delay: i * 0.2,
-                }}
-              />
-            ))}
+        {/* Progress bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="mt-10 w-72 mx-auto"
+        >
+          <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <motion.div
+              className="h-full bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 rounded-full shadow-[0_0_12px_rgba(96,165,250,0.6)]"
+              style={{ width: `${progress}%` }}
+              transition={{ duration: 0.1 }}
+            />
           </div>
-        </div>
+          <div className="flex justify-between items-center mt-3 text-xs text-muted-foreground">
+            <span className="tracking-wide">Loading experience</span>
+            <span className="font-mono tabular-nums">{progress}%</span>
+          </div>
+        </motion.div>
       </div>
     </motion.div>
   );

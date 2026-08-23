@@ -1,34 +1,36 @@
 import { motion } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
-import { ImageWithFallback } from '../ImageWithFallback';
 
 export function TestimonialsSection() {
   const testimonials = [
     {
       id: 1,
-      name: "Sarah Johnson",
-      role: "Product Manager",
-      company: "TechCorp Inc.",
-      image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400",
-      content: "Working with this developer was an absolute pleasure. They delivered exceptional quality work on time and exceeded our expectations. The attention to detail and technical expertise is outstanding.",
+      name: "Mohammad Isa",
+      role: "Founder",
+      company: "International Quran Academy",
+      initials: "MI",
+      content:
+        "We wanted an online Quran academy that felt trustworthy and was easy for students of every age to use. Monirul built exactly that — clean, fast, and reliable from day one. He truly understood what our academy needed.",
       rating: 5,
     },
     {
       id: 2,
-      name: "Michael Chen",
-      role: "Startup Founder",
-      company: "InnovateNow",
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400",
-      content: "Incredible developer! They turned our complex ideas into a beautiful, functional application. The communication was excellent throughout the project, and the final result was exactly what we envisioned.",
+      name: "Rafiul Islam",
+      role: "Founder",
+      company: "E-commerce Business",
+      initials: "RI",
+      content:
+        "I needed a modern online store that could handle real customers from day one. Monirul delivered a smooth, professional e-commerce platform that just works, and he was a pleasure to work with throughout.",
       rating: 5,
     },
     {
       id: 3,
-      name: "Emily Rodriguez",
-      role: "Design Director",
-      company: "Creative Studio",
-      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400",
-      content: "This developer brings both technical excellence and creative problem-solving to every project. They understand user experience and translate designs into pixel-perfect, responsive applications.",
+      name: "Md Rahim",
+      role: "Founder",
+      company: "Online Learning Platform",
+      initials: "MR",
+      content:
+        "We wanted our LMS to feel like a proper mobile app, not just a website in a wrapper. Monirul built a smooth, reliable app that our students and admins now use every single day.",
       rating: 5,
     },
   ];
@@ -128,13 +130,9 @@ export function TestimonialsSection() {
                   <div className="relative">
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="w-16 h-16 rounded-full overflow-hidden border-2 border-purple-400/30 shadow-lg"
+                      className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 border-2 border-purple-400/30 shadow-lg flex items-center justify-center text-white text-lg font-semibold"
                     >
-                      <ImageWithFallback
-                        src={testimonial.image}
-                        alt={testimonial.name}
-                        className="w-full h-full object-cover"
-                      />
+                      {testimonial.initials}
                     </motion.div>
                     <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-gradient-to-r from-green-400 to-green-500 rounded-full border-2 border-card flex items-center justify-center">
                       <div className="w-2 h-2 bg-white rounded-full"></div>
