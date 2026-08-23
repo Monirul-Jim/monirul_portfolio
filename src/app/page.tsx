@@ -1,10 +1,8 @@
 'use client'
 import { AnimatePresence,motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { LoadingScreen } from './components/Loading/Loading';
-import { AnimatedBackground } from './components/AnimatedBackground/AnimatedBackground';
-import { ParticlesBackground } from './components/Particles/Particles';
-import { FloatingElements } from './components/FloatingElements/FloatingElements';
 import { CursorTrail } from './components/Cursor/Cursor';
 import { ScrollProgress } from './components/ScrollProgress/ScrollProgress';
 import { Navigation } from './components/Navigation/Navigation';
@@ -17,6 +15,10 @@ import { TestimonialsSection } from './components/Testimonials/Testimonials';
 import { ContactSection } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
 
+const Scene3D = dynamic(
+  () => import('./components/Scene3D/Scene3D').then((mod) => mod.Scene3D),
+  { ssr: false }
+);
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
@@ -51,9 +53,7 @@ export default function Home() {
             className="relative"
           >
             {/* Background elements */}
-            <AnimatedBackground />
-            <ParticlesBackground />
-            <FloatingElements />
+            <Scene3D />
             <CursorTrail />
             
             {/* Progress indicators */}

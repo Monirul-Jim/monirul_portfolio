@@ -42,13 +42,8 @@ export function HeroSection() {
       id="home"
       className="min-h-screen flex items-center justify-center relative pt-20 overflow-hidden"
     >
-      {/* Enhanced gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-cyan-500/5"></div>
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
-
-      {/* Animated background elements */}
-      <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      {/* Soft blend into the 3D scene / rest of the page */}
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -64,14 +59,18 @@ export function HeroSection() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
-                  className="inline-block px-4 py-2 bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 rounded-full text-sm text-blue-400 mb-4"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-card/60 backdrop-blur-md border border-border/50 rounded-full text-sm text-blue-300 mb-4 shadow-lg shadow-blue-500/5"
                 >
-                  👋 Welcome to my portfolio
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+                  </span>
+                  Welcome to my portfolio
                 </motion.span>
               </div>
               <h1 className="text-5xl md:text-7xl mb-8 leading-tight">
-                Hi, I'm a{" "}
-                <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+                Hi, I&apos;m a{" "}
+                <span className="relative inline-block bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_45px_rgba(96,165,250,0.35)]">
                   <Typewriter
                     words={[
                       "Full-Stack Developer",
@@ -119,7 +118,7 @@ export function HeroSection() {
                 }
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="border-2 border-blue-400/30 bg-blue-400/5 backdrop-blur-sm hover:bg-blue-400/10 hover:border-blue-400/50 text-foreground px-10 py-4 rounded-xl transition-all duration-300"
+                className="border border-border/50 bg-card/60 backdrop-blur-md hover:bg-card/80 hover:border-blue-400/40 text-foreground px-10 py-4 rounded-xl transition-all duration-300"
               >
                 Get In Touch
               </motion.button>
@@ -129,18 +128,18 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="flex gap-6 justify-center lg:justify-start"
+              className="flex gap-4 justify-center lg:justify-start"
             >
-              {socialLinks.map((social, _index) => (
+              {socialLinks.map((social) => (
                 <motion.a
                   key={social.label}
                   href={social.href}
-                  whileHover={{ scale: 1.1 }}
+                  whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  className="text-muted-foreground hover:text-blue-400 transition-colors duration-200"
+                  className="w-11 h-11 flex items-center justify-center rounded-full bg-card/60 backdrop-blur-md border border-border/50 text-muted-foreground hover:text-blue-300 hover:border-blue-400/40 transition-all duration-200"
                   aria-label={social.label}
                 >
-                  <social.icon size={24} />
+                  <social.icon size={20} />
                 </motion.a>
               ))}
             </motion.div>
@@ -154,21 +153,26 @@ export function HeroSection() {
             className="flex justify-center lg:justify-end"
           >
             <div className="relative group">
-              {/* Animated rings */}
+              {/* Ambient glow */}
+              <div className="absolute inset-0 w-80 h-80 mx-8 my-8 rounded-full bg-gradient-to-br from-blue-500/20 via-purple-500/10 to-cyan-400/20 blur-3xl scale-110 group-hover:scale-125 transition-transform duration-700"></div>
+
+              {/* Slim rotating gradient ring */}
               <motion.div
                 animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-0 w-96 h-96 rounded-full border-2 border-blue-400/20 border-dashed"
-              ></motion.div>
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-4 w-88 h-88 rounded-full border border-purple-400/20 border-dotted"
+                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-0 w-80 h-80 mx-8 my-8 rounded-full p-[2px]"
+                style={{
+                  background:
+                    "conic-gradient(from 0deg, transparent 0%, rgba(96,165,250,0.9) 20%, transparent 35%, rgba(168,85,247,0.9) 55%, transparent 70%, rgba(34,211,238,0.9) 88%, transparent 100%)",
+                  WebkitMask:
+                    "radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))",
+                  mask: "radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px))",
+                }}
               ></motion.div>
 
               {/* Main image container */}
               <div className="relative w-80 h-80 mx-8 my-8">
-                <div className="w-full h-full rounded-full overflow-hidden border-4 border-gradient-to-r from-blue-400/30 to-purple-400/30 shadow-2xl shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all duration-500">
+                <div className="w-full h-full rounded-full overflow-hidden border border-white/10 shadow-2xl shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all duration-500">
                   <ImageWithFallback
                     src="https://i.ibb.co.com/4ZGkpHvj/my-picture.jpg"
                     alt="Profile"
@@ -178,32 +182,6 @@ export function HeroSection() {
 
                 {/* Gradient overlay */}
                 <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-400/10 via-transparent to-purple-500/10 group-hover:from-blue-400/20 group-hover:to-purple-500/20 transition-all duration-500"></div>
-
-                {/* Floating elements */}
-                <motion.div
-                  animate={{ y: [-10, 10, -10] }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-2xl backdrop-blur-sm border border-blue-400/30 flex items-center justify-center"
-                >
-                  <span className="text-2xl">💻</span>
-                </motion.div>
-
-                <motion.div
-                  animate={{ y: [10, -10, 10] }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: 1,
-                  }}
-                  className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 rounded-xl backdrop-blur-sm border border-purple-400/30 flex items-center justify-center"
-                >
-                  <span className="text-xl">🚀</span>
-                </motion.div>
               </div>
             </div>
           </motion.div>
@@ -216,13 +194,14 @@ export function HeroSection() {
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 0.8 }}
         onClick={scrollToAbout}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-blue-400 transition-colors duration-200"
+        aria-label="Scroll to about section"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-card/60 backdrop-blur-md border border-border/50 text-muted-foreground hover:text-blue-300 hover:border-blue-400/40 transition-colors duration-200"
       >
         <motion.div
-          animate={{ y: [0, 10, 0] }}
+          animate={{ y: [0, 6, 0] }}
           transition={{ repeat: Infinity, duration: 2 }}
         >
-          <ChevronDown size={32} />
+          <ChevronDown size={20} />
         </motion.div>
       </motion.button>
     </section>
