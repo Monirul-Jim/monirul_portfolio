@@ -25,6 +25,7 @@ const TECH_ICON_MAP: Record<string, TechIconName> = {
   shadcn: "shadcnui",
   framermotion: "framer",
   expo: "expo",
+  flutter: "flutter",
   redux: "redux",
   jwt: "jsonwebtokens",
   stripe: "stripe",
@@ -51,10 +52,27 @@ export function ProjectsSection() {
   const [activeTab, setActiveTab] = useState<"all" | "web" | "mobile">("all");
   const projects = [
     {
+      id: 0,
+      title: "International Quran Academy",
+      description:
+        "An online Quran learning platform for students in Bangladesh and abroad. Students log in to a dashboard with live classes, learning materials, results and progress tracking, while a dedicated guardian panel lets parents follow the same progress and results.",
+      image: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=1200&h=630&fit=crop&q=80",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "TailwindCSS",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+      ],
+      liveUrl: "https://internationalquranacademy.org/",
+      type: "web",
+    },
+    {
       id: 1,
       title: "Learning Management System",
       description:
-        "A comprehensive dashboard application built with React, TypeScript, and TailwindCSS. Features real-time data visualization, user management, and responsive design.",
+        "A full learning management system with course delivery and online payments through bKash and Nagad. React and TypeScript frontend on a Node.js and Express backend.",
       image: "https://i.ibb.co.com/pbXYpKD/image.png",
       technologies: [
         "React",
@@ -74,7 +92,7 @@ export function ProjectsSection() {
       id: 2,
       title: "School Management System",
       description:
-        "A comprehensive dashboard application built with React, TypeScript, and TailwindCSS. Features real-time data visualization, user management, and responsive design.",
+        "A school management system covering the administrative side of running a school. React frontend with a NestJS, Mongoose and MongoDB backend and class-validator for request validation.",
       image:
         "https://i.ibb.co.com/Kz5SjNxg/screencapture-school-management-frontend-omega-vercel-app-2025-09-26-18-23-24.png",
       technologies: [
@@ -98,7 +116,7 @@ export function ProjectsSection() {
       id: 3,
       title: "Modern Chat App",
       description:
-        "A comprehensive dashboard application built with React, TypeScript, and TailwindCSS. Features real-time data visualization, user management, and responsive design.",
+        "A real-time chat application where messages are delivered instantly over Socket.io, built with a React and TypeScript frontend and a Node.js and Express server.",
       image: "https://i.ibb.co.com/jz1qZPr/image-1.jpg",
       technologies: [
         "React",
@@ -119,7 +137,7 @@ export function ProjectsSection() {
       id: 4,
       title: "Mess Manager",
       description:
-        "A comprehensive dashboard application built with React, TypeScript, and TailwindCSS. Features real-time data visualization, user management, and responsive design.",
+        "A mess management app for tracking shared meals and expenses among members. Next.js and TypeScript frontend with a Django REST Framework API.",
       image:
         "https://i.ibb.co.com/bR2xt1hf/screencapture-mymessmanager-vercel-app-2025-09-26-18-07-29.png",
       technologies: [
@@ -142,7 +160,7 @@ export function ProjectsSection() {
       id: 5,
       title: "Django Learning Management System",
       description:
-        "A comprehensive dashboard application built with React, TypeScript, and TailwindCSS. Features real-time data visualization, user management, and responsive design.",
+        "A learning management system with a Next.js and TypeScript frontend and a Django REST Framework backend, using Shadcn UI and Framer Motion.",
       image:
         "https://i.ibb.co.com/Z6Cbw6MC/screencapture-djangolearning-vercel-app-2025-09-26-18-14-02.png",
       technologies: [
@@ -165,7 +183,7 @@ export function ProjectsSection() {
       id: 6,
       title: "Shopora E Commerce App",
       description:
-        "Cross-platform mobile application for e-commerce with React Native. Includes user authentication, product catalog, shopping cart, and payment integration.",
+        "A full e-commerce store with product catalog, cart and checkout. React and Next.js frontend with a Node.js, Express and MongoDB backend.",
       image:
         "https://i.ibb.co.com/whnQp5Jz/screencapture-ui-self-sigma-vercel-app-2025-09-26-18-18-13.png",
       technologies: ["React", "Next.js", "Node.js", "Express", "MongoDB"],
@@ -178,46 +196,50 @@ export function ProjectsSection() {
     },
     {
       id: 70,
-      title: "Mobile Learning Management System",
+      title: "Academy IMS",
       description:
-        "Cross-platform mobile application for e-commerce with React Native. Includes user authentication, product catalog, shopping cart, and payment integration.",
-      image:
-        "https://images.unsplash.com/photo-1618761714954-0b8cd0026356?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBhcHAlMjBpbnRlcmZhY2UlMjBkZXNpZ258ZW58MXx8fHwxNzU4ODU0NzU3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      technologies: [
-        "React Native",
-        "Expo",
-        "Redux",
-        "JWT",
-        "Node.js",
-        "Express",
-        "MongoDB",
-      ],
+        "An all-in-one school management mobile app on Google Play for educational institutions. Covers academics, attendance and daily operations, with biometric fingerprint authentication for secure access.",
+      image: "/image.png",
+      technologies: ["React Native", "Flutter"],
       liveUrl:
-        "https://drive.google.com/file/d/1CWhpKp25UWISgTCpzsjCBwRCIKe5tE09/view",
-      githubUrl: "https://github.com/Monirul-Jim/lms_expo_app",
-      sGithubUrl: "https://github.com/Monirul-Jim/lms_server",
+        "https://play.google.com/store/apps/details?id=app.academyims.com",
       type: "mobile",
     },
     {
-      id: 7,
-      title: "Mobile Commerce App",
+      id: 71,
+      title: "AutoPay",
       description:
-        "Cross-platform mobile application for e-commerce with React Native. Includes user authentication, product catalog, shopping cart, and payment integration.",
-      image:
-        "https://images.unsplash.com/photo-1618761714954-0b8cd0026356?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBhcHAlMjBpbnRlcmZhY2UlMjBkZXNpZ258ZW58MXx8fHwxNzU4ODU0NzU3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      technologies: ["React Native", "Node.js", "Express", "MongoDB"],
-      liveUrl:
-        "https://drive.google.com/file/d/1Z3CwnjKUDcamK2MmikJRzSMPUbRnUhez/view",
-      githubUrl: "https://github.com/Monirul-Jim/e_comm_expo_app",
-      sGithubUrl:
-        "https://github.com/Monirul-Jim/UrbanKart_e_comm_app_Backend_test",
+        "A mobile app on Google Play for schools to manage student fees, results and other day-to-day institutional tasks in one place.",
+      image: "/image2.png",
+      technologies: ["React Native", "Flutter"],
+      liveUrl: "https://play.google.com/store/apps/details?id=pay.academyims.com",
+      type: "mobile",
+    },
+    {
+      id: 72,
+      title: "Academic Insight",
+      description:
+        "A mobile app for institutes with multiple sub-branches, giving management a consolidated view of insights across every branch under the institute.",
+      image: "/image3.png",
+      technologies: ["React Native", "Flutter"],
+      liveUrl: "https://play.google.com/store/apps/details?id=pay.academyims.com",
+      type: "mobile",
+    },
+    {
+      id: 73,
+      title: "Bideshgami",
+      description:
+        "A mobile app for people who want to work abroad. Users browse job posts and apply directly, and the agency then arranges to send the selected candidates overseas.",
+      image: "/image4.png",
+      technologies: ["React Native", "Flutter"],
+      liveUrl: "https://play.google.com/store/apps/details?id=com.bideshgami.agentapp",
       type: "mobile",
     },
     {
       id: 8,
       title: "Online Code Editor",
       description:
-        "Cross-platform mobile application for e-commerce with React Native. Includes user authentication, product catalog, shopping cart, and payment integration.",
+        "An online code editor that runs code in the browser by integrating a third-party execution service, built with React and Node.js.",
       image: "https://i.ibb.co.com/q9fXQ3H/Online-Code-Editor.png",
       technologies: ["React", "Node.js", "Third Party Integration"],
       liveUrl: "https://online-code-editor-ten-delta.vercel.app/",
@@ -228,7 +250,7 @@ export function ProjectsSection() {
       id: 9,
       title: "E Commerce App",
       description:
-        "Cross-platform mobile application for e-commerce with React Native. Includes user authentication, product catalog, shopping cart, and payment integration.",
+        "An online gadget shop with product browsing, cart and orders. React frontend with a Node.js, Express and MongoDB backend.",
       image:
         "https://i.ibb.co/rb2vyNt/screencapture-gadget-shop-ten-vercel-app-2023-10-12-23-11-44.png",
       technologies: ["React", "Node.js", "Express", "MongoDB"],
@@ -241,7 +263,7 @@ export function ProjectsSection() {
       id: 10,
       title: "Help For People",
       description:
-        "Full-stack e-commerce solution with Django REST Framework backend and React frontend. Features include product management, order processing, and admin dashboard.",
+        "A donation platform where people can give to those in need, with card payments through Stripe and local payments through SSLCommerz. Next.js with Express and MongoDB.",
       image:
         "https://i.ibb.co/4MrpsMf/screencapture-aid-nassist-donation-website-vercel-app-2023-10-12-23-10-10.png",
       technologies: [
@@ -269,50 +291,29 @@ export function ProjectsSection() {
   ];
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden">
-      {/* Enhanced background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/10 to-transparent"></div>
-      <div className="absolute top-0 right-1/3 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-blue-500/5 rounded-full blur-2xl"></div>
-
+    <section id="projects" className="py-32 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-            className="inline-block mb-4"
-          >
-            <span className="px-4 py-2 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/20 rounded-full text-sm text-cyan-400">
-              My work
-            </span>
-          </motion.div>
-          <h2 className="text-4xl md:text-6xl mb-8 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+          <span className="inline-block mb-4 px-3 py-1 border border-cyan-400/30 rounded-full text-xs uppercase tracking-widest text-cyan-300">
+            My work
+          </span>
+          <h2 className="text-4xl md:text-6xl mb-6 text-foreground">
             Featured Projects
           </h2>
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: 120 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="h-1 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 mx-auto mb-8 rounded-full"
-          ></motion.div>
-          <p className="text-muted-foreground max-w-3xl mx-auto text-lg leading-relaxed">
-            A showcase of my recent work, demonstrating expertise across
-            different platforms and technologies.
+          <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
+            Web platforms and mobile apps I have built and shipped.
           </p>
         </motion.div>
 
         {/* Segmented tab filter */}
-        <div className="flex justify-center mb-20">
-          <div className="inline-flex p-1.5 gap-1 bg-card/60 backdrop-blur-md border border-border/50 rounded-full">
+        <div className="flex justify-center mb-14">
+          <div className="inline-flex p-1.5 gap-1 bg-card/60 border border-border/50 rounded-full">
             {tabs.map((tab) => (
               <button
                 key={tab.key}
@@ -336,144 +337,115 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Alternating showcase */}
-        <div>
-          {filteredProjects?.map((project, index) => {
-            const reversed = index % 2 === 1;
+        {/* Card grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredProjects.map((project, index) => {
+            const isMobile = project.type === "mobile";
+            const visibleTech = project.technologies.slice(0, 5);
+            const extraTech = project.technologies.length - visibleTech.length;
             return (
-              <motion.div
+              <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-                viewport={{ once: true, margin: "-80px" }}
-                className={`flex flex-col ${
-                  reversed ? "lg:flex-row-reverse" : "lg:flex-row"
-                } items-center gap-10 lg:gap-16 ${index !== 0 ? "mt-20 lg:mt-28 pt-20 lg:pt-28 border-t border-border/40" : ""}`}
+                transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
+                viewport={{ once: true, margin: "-60px" }}
+                className="group flex flex-col bg-card/70 border border-border/50 rounded-2xl overflow-hidden hover:border-cyan-400/40 transition-colors duration-300"
               >
-                {/* Image panel */}
-                <div className="w-full lg:w-1/2">
-                  <motion.div
-                    whileHover={{ y: -6 }}
-                    transition={{ duration: 0.4 }}
-                    className="group relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-card"
-                  >
-                    {/* browser chrome bar */}
-                    <div className="flex items-center gap-2 px-4 py-3 bg-black/40 border-b border-white/10">
-                      <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/70" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-green-400/70" />
-                    </div>
-
-                    <div className="aspect-video overflow-hidden">
+                {/* Preview */}
+                <div className="relative bg-secondary/40 h-64 overflow-hidden flex items-end justify-center pt-6">
+                  {isMobile ? (
+                    <div className="relative w-36 h-full rounded-t-[1.75rem] border-[5px] border-b-0 border-neutral-700 bg-black overflow-hidden shadow-xl transition-transform duration-500 group-hover:-translate-y-2">
                       <ImageWithFallback
                         src={project.image}
                         alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-full object-cover object-top"
                       />
                     </div>
-
-                    {/* hover overlay actions */}
-                    <div className="absolute inset-0 top-[42px] bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center gap-5">
-                      <motion.a
-                        href={project.liveUrl}
-                        whileHover={{ scale: 1.15, y: -4 }}
-                        whileTap={{ scale: 0.9 }}
-                        className="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center text-white shadow-lg"
-                        aria-label="View live project"
-                      >
-                        {project.type === "mobile" ? (
-                          <Smartphone size={20} />
-                        ) : (
-                          <Globe size={20} />
-                        )}
-                      </motion.a>
-                      <motion.a
-                        href={project.githubUrl}
-                        whileHover={{ scale: 1.15, y: -4 }}
-                        whileTap={{ scale: 0.9 }}
-                        className="w-12 h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl flex items-center justify-center text-white shadow-lg"
-                        aria-label="View source code"
-                      >
-                        <Github size={20} />
-                      </motion.a>
+                  ) : (
+                    <div className="relative w-[88%] h-full rounded-t-xl border border-white/10 border-b-0 overflow-hidden bg-card shadow-xl transition-transform duration-500 group-hover:-translate-y-2">
+                      <div className="flex items-center gap-1.5 px-3 py-2 bg-black/40 border-b border-white/10">
+                        <span className="w-2 h-2 rounded-full bg-red-400/70" />
+                        <span className="w-2 h-2 rounded-full bg-yellow-400/70" />
+                        <span className="w-2 h-2 rounded-full bg-green-400/70" />
+                      </div>
+                      <ImageWithFallback
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover object-top"
+                      />
                     </div>
-
-                    {/* type badge */}
-                    <div className="absolute top-[54px] right-4 px-3 py-1 bg-black/60 backdrop-blur-sm rounded-full text-white text-xs flex items-center gap-1.5">
-                      {project.type === "mobile" ? (
-                        <Smartphone size={12} />
-                      ) : (
-                        <Globe size={12} />
-                      )}
-                      <span className="capitalize">{project.type}</span>
-                    </div>
-                  </motion.div>
+                  )}
+                  <span className="absolute top-3 right-3 px-2.5 py-1 bg-black/60 rounded-full text-white text-xs flex items-center gap-1.5">
+                    {isMobile ? <Smartphone size={12} /> : <Globe size={12} />}
+                    <span className="capitalize">{project.type}</span>
+                  </span>
                 </div>
 
-                {/* Content panel */}
-                <div className="w-full lg:w-1/2">
-                  <span
-                    className="block text-6xl md:text-7xl font-black text-transparent leading-none mb-2 select-none"
-                    style={{ WebkitTextStroke: "1.5px rgba(255,255,255,0.18)" }}
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-2xl md:text-3xl mb-4">{project.title}</h3>
-                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                {/* Content */}
+                <div className="flex flex-col flex-1 p-6">
+                  <h3 className="text-xl mb-2">{project.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-5 line-clamp-4">
                     {project.description}
                   </p>
 
-                  <div className="flex flex-wrap gap-2 mb-8">
-                    {project.technologies.map((tech) => {
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {visibleTech.map((tech) => {
                       const iconName = techIconFor(tech);
                       return (
                         <span
                           key={tech}
-                          className="flex items-center gap-1.5 px-3 py-1.5 bg-secondary/60 text-secondary-foreground rounded-lg text-xs border border-border/50"
+                          className="flex items-center gap-1.5 px-2.5 py-1 bg-secondary/60 text-secondary-foreground rounded-md text-xs border border-border/50"
                         >
                           {iconName && (
-                            <TechIcon name={iconName} size={13} className="opacity-80" />
+                            <TechIcon name={iconName} size={12} className="opacity-80" />
                           )}
                           {tech}
                         </span>
                       );
                     })}
+                    {extraTech > 0 && (
+                      <span className="px-2.5 py-1 text-xs text-muted-foreground">
+                        +{extraTech}
+                      </span>
+                    )}
                   </div>
 
-                  <div className="flex flex-wrap gap-3">
-                    <motion.a
+                  <div className="mt-auto flex flex-wrap gap-2">
+                    <a
                       href={project.liveUrl}
-                      whileHover={{ scale: 1.03, y: -2 }}
-                      whileTap={{ scale: 0.97 }}
-                      className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl text-sm font-medium shadow-lg shadow-blue-500/20"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
                     >
-                      <ExternalLink size={16} />
-                      Live Demo
-                    </motion.a>
-                    <motion.a
-                      href={project.githubUrl}
-                      whileHover={{ scale: 1.03, y: -2 }}
-                      whileTap={{ scale: 0.97 }}
-                      className="flex items-center gap-2 px-5 py-2.5 bg-card/60 backdrop-blur-md border border-border/50 rounded-xl text-sm font-medium hover:border-blue-400/40 transition-colors"
-                    >
-                      <Github size={16} />
-                      Client
-                    </motion.a>
-                    {project.sGithubUrl && (
-                      <motion.a
-                        href={project.sGithubUrl}
-                        whileHover={{ scale: 1.03, y: -2 }}
-                        whileTap={{ scale: 0.97 }}
-                        className="flex items-center gap-2 px-5 py-2.5 bg-card/60 backdrop-blur-md border border-border/50 rounded-xl text-sm font-medium hover:border-blue-400/40 transition-colors"
+                      <ExternalLink size={14} />
+                      {isMobile ? "Get the App" : "Live Demo"}
+                    </a>
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 px-4 py-2 border border-border/60 rounded-lg text-sm hover:border-cyan-400/40 transition-colors"
                       >
-                        <Github size={16} />
+                        <Github size={14} />
+                        Client
+                      </a>
+                    )}
+                    {project.sGithubUrl && (
+                      <a
+                        href={project.sGithubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 px-4 py-2 border border-border/60 rounded-lg text-sm hover:border-cyan-400/40 transition-colors"
+                      >
+                        <Github size={14} />
                         Server
-                      </motion.a>
+                      </a>
                     )}
                   </div>
                 </div>
-              </motion.div>
+              </motion.article>
             );
           })}
         </div>

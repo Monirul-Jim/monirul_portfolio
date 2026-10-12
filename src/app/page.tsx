@@ -1,7 +1,6 @@
 'use client'
 import { AnimatePresence,motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import dynamic from 'next/dynamic';
 import { LoadingScreen } from './components/Loading/Loading';
 import { CursorTrail } from './components/Cursor/Cursor';
 import { ScrollProgress } from './components/ScrollProgress/ScrollProgress';
@@ -14,11 +13,6 @@ import { ProjectsSection } from './components/ProjectSection/ProjectSection';
 import { TestimonialsSection } from './components/Testimonials/Testimonials';
 import { ContactSection } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
-
-const Scene3D = dynamic(
-  () => import('./components/Scene3D/Scene3D').then((mod) => mod.Scene3D),
-  { ssr: false }
-);
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
@@ -40,7 +34,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen text-foreground overflow-x-hidden">
       <AnimatePresence mode="wait">
         {isLoading ? (
           <LoadingScreen key="loading" onLoadingComplete={handleLoadingComplete} />
@@ -53,7 +47,6 @@ export default function Home() {
             className="relative"
           >
             {/* Background elements */}
-            <Scene3D />
             <CursorTrail />
             
             {/* Progress indicators */}

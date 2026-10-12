@@ -8,7 +8,12 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { ImageWithFallback } from "../ImageWithFallback";
-import { Typewriter } from "react-simple-typewriter";
+import dynamic from "next/dynamic";
+
+const Scene3D = dynamic(
+  () => import("../Scene3D/Scene3D").then((mod) => mod.Scene3D),
+  { ssr: false }
+);
 
 export function HeroSection() {
   const socialLinks = [
@@ -42,7 +47,9 @@ export function HeroSection() {
       id="home"
       className="min-h-screen flex items-center justify-center relative pt-20 overflow-hidden"
     >
-      {/* Soft blend into the 3D scene / rest of the page */}
+      {/* 3D scene, only behind the hero */}
+      <Scene3D />
+      {/* Soft blend into the rest of the page */}
       <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -59,40 +66,26 @@ export function HeroSection() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-card/60 backdrop-blur-md border border-border/50 rounded-full text-sm text-blue-300 mb-4 shadow-lg shadow-blue-500/5"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-card/60 border border-border/50 rounded-full text-sm text-blue-300 mb-4 shadow-lg shadow-blue-500/5"
                 >
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
                   </span>
-                  Welcome to my portfolio
+                  Dhaka, Bangladesh
                 </motion.span>
               </div>
-              <h1 className="text-5xl md:text-7xl mb-8 leading-tight">
-                Hi, I&apos;m a{" "}
-                <span className="relative inline-block bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_45px_rgba(96,165,250,0.35)]">
-                  <Typewriter
-                    words={[
-                      "Full-Stack Developer",
-                      "Backend Developer",
-                      "Django Developer",
-                      "Frontend Developer",
-                      "MERN Enthusiast",
-                    ]}
-                    loop={true}
-                    cursor
-                    cursorStyle="|"
-                    typeSpeed={80}
-                    deleteSpeed={50}
-                    delaySpeed={1500}
-                  />
+              <h1 className="text-4xl md:text-6xl mb-8 leading-tight font-semibold">
+                <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                  Full-Stack &amp; Mobile Application Developer
                 </span>
               </h1>
 
               <p className="text-xl text-muted-foreground mb-10 max-w-2xl leading-relaxed">
-                Passionate about creating beautiful, functional web applications
-                and mobile experiences. I thrive on learning new technologies
-                and solving real-world problems through code.
+                I&apos;m Monirul Islam. I build web platforms and mobile apps
+                for schools, e-commerce and learning businesses, with 10+
+                mobile apps built. Stack: Next.js, Node.js, MongoDB,
+                Django, React Native and Flutter.
               </p>
             </motion.div>
 
@@ -106,9 +99,9 @@ export function HeroSection() {
                 onClick={scrollToAbout}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-10 py-4 rounded-xl shadow-lg shadow-blue-500/25 transition-all duration-300"
+                className="bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700 text-white px-10 py-4 rounded-xl shadow-lg shadow-blue-500/25 transition-all duration-300"
               >
-                Learn More
+                About Me
               </motion.button>
               <motion.button
                 onClick={() =>
@@ -118,9 +111,9 @@ export function HeroSection() {
                 }
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="border border-border/50 bg-card/60 backdrop-blur-md hover:bg-card/80 hover:border-blue-400/40 text-foreground px-10 py-4 rounded-xl transition-all duration-300"
+                className="border border-border/50 bg-card/60 hover:bg-card/80 hover:border-blue-400/40 text-foreground px-10 py-4 rounded-xl transition-all duration-300"
               >
-                Get In Touch
+                Hire Me
               </motion.button>
             </motion.div>
 
@@ -136,7 +129,7 @@ export function HeroSection() {
                   href={social.href}
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-11 h-11 flex items-center justify-center rounded-full bg-card/60 backdrop-blur-md border border-border/50 text-muted-foreground hover:text-blue-300 hover:border-blue-400/40 transition-all duration-200"
+                  className="w-11 h-11 flex items-center justify-center rounded-full bg-card/60 border border-border/50 text-muted-foreground hover:text-blue-300 hover:border-blue-400/40 transition-all duration-200"
                   aria-label={social.label}
                 >
                   <social.icon size={20} />
@@ -154,7 +147,6 @@ export function HeroSection() {
           >
             <div className="relative group">
               {/* Ambient glow */}
-              <div className="absolute inset-0 w-80 h-80 mx-8 my-8 rounded-full bg-gradient-to-br from-blue-500/20 via-purple-500/10 to-cyan-400/20 blur-3xl scale-110 group-hover:scale-125 transition-transform duration-700"></div>
 
               {/* Slim rotating gradient ring */}
               <motion.div
@@ -172,7 +164,7 @@ export function HeroSection() {
 
               {/* Main image container */}
               <div className="relative w-80 h-80 mx-8 my-8">
-                <div className="w-full h-full rounded-full overflow-hidden border border-white/10 shadow-2xl shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all duration-500">
+                <div className="w-full h-full rounded-full overflow-hidden border border-white/10 shadow-lg shadow-black/20 shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-all duration-500">
                   <ImageWithFallback
                     src="https://i.ibb.co.com/4ZGkpHvj/my-picture.jpg"
                     alt="Profile"
@@ -181,7 +173,7 @@ export function HeroSection() {
                 </div>
 
                 {/* Gradient overlay */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-400/10 via-transparent to-purple-500/10 group-hover:from-blue-400/20 group-hover:to-purple-500/20 transition-all duration-500"></div>
+                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-400/10 via-transparent to-cyan-500/10 group-hover:from-blue-400/20 group-hover:to-cyan-500/20 transition-all duration-500"></div>
               </div>
             </div>
           </motion.div>
@@ -195,7 +187,7 @@ export function HeroSection() {
         transition={{ delay: 1, duration: 0.8 }}
         onClick={scrollToAbout}
         aria-label="Scroll to about section"
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-card/60 backdrop-blur-md border border-border/50 text-muted-foreground hover:text-blue-300 hover:border-blue-400/40 transition-colors duration-200"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-card/60 border border-border/50 text-muted-foreground hover:text-blue-300 hover:border-blue-400/40 transition-colors duration-200"
       >
         <motion.div
           animate={{ y: [0, 6, 0] }}

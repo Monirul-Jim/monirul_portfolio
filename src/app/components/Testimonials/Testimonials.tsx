@@ -36,11 +36,8 @@ export function TestimonialsSection() {
   ];
 
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section className="py-32 relative overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/5 to-transparent"></div>
-      <div className="absolute top-1/4 right-1/3 w-96 h-96 bg-gradient-to-r from-purple-500/5 to-pink-500/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 left-1/3 w-80 h-80 bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-full blur-2xl"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
@@ -57,11 +54,11 @@ export function TestimonialsSection() {
             viewport={{ once: true }}
             className="inline-block mb-4"
           >
-            <span className="px-4 py-2 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-full text-sm text-purple-400">
+            <span className="px-3 py-1 border border-cyan-400/30 rounded-full text-xs uppercase tracking-widest text-cyan-300">
               Client feedback
             </span>
           </motion.div>
-          <h2 className="text-4xl md:text-6xl mb-8 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-6xl mb-8 text-foreground">
             What Clients Say
           </h2>
           <motion.div
@@ -69,7 +66,7 @@ export function TestimonialsSection() {
             whileInView={{ width: 120 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             viewport={{ once: true }}
-            className="h-1 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 mx-auto mb-8 rounded-full"
+            className="h-px bg-cyan-400/60 mx-auto mb-8 rounded-full"
           ></motion.div>
           <p className="text-muted-foreground max-w-3xl mx-auto text-lg leading-relaxed">
             Don't just take my word for it. Here's what some of my clients have to say about working with me.
@@ -80,7 +77,7 @@ export function TestimonialsSection() {
           {testimonials.map((testimonial, index) => (
             <motion.div
               key={testimonial.id}
-              initial={{ opacity: 0, y: 50, rotateX: 15 }}
+              initial={{ opacity: 0, y: 50, rotateX: 0 }}
               whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
               transition={{ 
                 duration: 0.6, 
@@ -92,17 +89,17 @@ export function TestimonialsSection() {
               whileHover={{ 
                 scale: 1.03, 
                 y: -10,
-                rotateY: 5,
+               
               }}
               className="group relative"
             >
-              <div className="bg-gradient-to-br from-card via-card to-card/80 backdrop-blur-xl border border-border/50 rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-500 h-full">
+              <div className="bg-card/70 border border-border/50 rounded-3xl p-8 shadow-lg shadow-black/20 transition-all duration-500 h-full">
                 {/* Quote icon */}
                 <motion.div
                   whileHover={{ rotate: 15, scale: 1.1 }}
-                  className="w-16 h-16 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:from-purple-500/30 group-hover:to-pink-500/30 transition-all duration-300"
+                  className="w-16 h-16 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-2xl flex items-center justify-center mb-6 group-hover:from-cyan-500/30 group-hover:to-blue-500/30 transition-all duration-300"
                 >
-                  <Quote className="text-purple-400" size={28} />
+                  <Quote className="text-cyan-400" size={28} />
                 </motion.div>
 
                 {/* Content */}
@@ -120,7 +117,7 @@ export function TestimonialsSection() {
                       transition={{ delay: index * 0.2 + i * 0.1, duration: 0.3 }}
                       viewport={{ once: true }}
                     >
-                      <Star className="text-yellow-400 fill-current" size={20} />
+                      <Star className="text-cyan-400 fill-current" size={20} />
                     </motion.div>
                   ))}
                 </div>
@@ -130,34 +127,31 @@ export function TestimonialsSection() {
                   <div className="relative">
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 border-2 border-purple-400/30 shadow-lg flex items-center justify-center text-white text-lg font-semibold"
+                      className="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 border-2 border-cyan-400/30 shadow-lg flex items-center justify-center text-white text-lg font-semibold"
                     >
                       {testimonial.initials}
                     </motion.div>
-                    <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-gradient-to-r from-green-400 to-green-500 rounded-full border-2 border-card flex items-center justify-center">
+                    <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-gradient-to-r from-cyan-400 to-cyan-500 rounded-full border-2 border-card flex items-center justify-center">
                       <div className="w-2 h-2 bg-white rounded-full"></div>
                     </div>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-lg group-hover:text-purple-400 transition-colors duration-300">
+                    <h4 className="font-semibold text-lg group-hover:text-cyan-400 transition-colors duration-300">
                       {testimonial.name}
                     </h4>
                     <p className="text-sm text-muted-foreground">
                       {testimonial.role}
                     </p>
-                    <p className="text-xs text-purple-400">
+                    <p className="text-xs text-cyan-400">
                       {testimonial.company}
                     </p>
                   </div>
                 </div>
 
                 {/* Decorative elements */}
-                <div className="absolute -top-2 -right-2 w-20 h-20 bg-gradient-to-r from-purple-500/10 to-pink-500/10 rounded-3xl blur-xl group-hover:from-purple-500/20 group-hover:to-pink-500/20 transition-all duration-500"></div>
-                <div className="absolute -bottom-2 -left-2 w-16 h-16 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-2xl blur-lg"></div>
               </div>
 
               {/* Glow effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-pink-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl -z-10"></div>
             </motion.div>
           ))}
         </div>

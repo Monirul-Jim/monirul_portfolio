@@ -39,7 +39,7 @@ export function Navigation() {
       transition={{ duration: 0.8 }}
       className={`fixed top-0 w-full z-50 transition-all duration-500 ${
         isScrolled 
-          ? 'bg-background/90 backdrop-blur-xl border-b border-border/50 shadow-2xl shadow-blue-500/5' 
+          ? 'bg-background/90 backdrop-blur-xl border-b border-border/50 shadow-lg shadow-black/20 shadow-blue-500/5' 
           : 'bg-transparent'
       }`}
     >
@@ -51,11 +51,11 @@ export function Navigation() {
             transition={{ delay: 0.2, duration: 0.6 }}
             className="relative"
           >
-            <span className="font-bold text-2xl bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+            <span className="font-bold text-2xl text-foreground">
               Monirul islam
             </span>
             <motion.div
-              className="absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full"
+              className="absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full"
               initial={{ width: 0 }}
               animate={{ width: '100%' }}
               transition={{ delay: 0.8, duration: 0.6 }}
@@ -77,11 +77,11 @@ export function Navigation() {
               >
                 <span className="relative z-10">{item.label}</span>
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   whileHover={{ scale: 1.05 }}
                 />
                 <motion.div
-                  className="absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full"
+                  className="absolute bottom-0 left-1/2 transform -translate-x-1/2 h-0.5 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full"
                   initial={{ width: 0 }}
                   whileHover={{ width: '80%' }}
                   transition={{ duration: 0.3 }}
@@ -105,7 +105,7 @@ export function Navigation() {
                 {isOpen ? <X size={24} /> : <Menu size={24} />}
               </motion.div>
               <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-lg opacity-0 hover:opacity-100 transition-opacity duration-300"
+                className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-lg opacity-0 hover:opacity-100 transition-opacity duration-300"
                 whileHover={{ scale: 1.2 }}
               />
             </motion.button>
@@ -134,11 +134,11 @@ export function Navigation() {
               >
                 <span className="relative z-10">{item.label}</span>
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-purple-500/5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   whileHover={{ scale: 1.02 }}
                 />
                 <motion.div
-                  className="absolute left-0 top-1/2 transform -translate-y-1/2 w-1 bg-gradient-to-b from-blue-400 to-purple-400 rounded-full"
+                  className="absolute left-0 top-1/2 transform -translate-y-1/2 w-1 bg-gradient-to-b from-blue-400 to-cyan-400 rounded-full"
                   initial={{ height: 0 }}
                   whileHover={{ height: '60%' }}
                   transition={{ duration: 0.3 }}

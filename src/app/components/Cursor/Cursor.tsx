@@ -1,78 +1,54 @@
 'use client'
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-
-interface TrailPoint {
-  x: number;
-  y: number;
-  id: number;
-}
+import { useEffect, useRef } from 'react';
 
 export function CursorTrail() {
-  const [trail, setTrail] = useState<TrailPoint[]>([]);
-  const [isMoving, setIsMoving] = useState(false);
+  const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let timeoutId: NodeJS.Timeout;
+    // Skip on touch devices
+    if (window.matchMedia('(pointer: coarse)').matches) return;
 
-    const handleMouseMove = (e: MouseEvent) => {
-      setIsMoving(true);
-      clearTimeout(timeoutId);
-      
-      const newPoint: TrailPoint = {
-        x: e.clientX,
-        y: e.clientY,
-        id: Date.now(),
-      };
+    let raf = 0;
+    let x = 0;
+    let y = 0;
+    let cx = 0;
+    let cy = 0;
+    let hideTimer: ReturnType<typeof setTimeout>;
 
-      setTrail(prev => [...prev.slice(-8), newPoint]);
-
-      timeoutId = setTimeout(() => {
-        setIsMoving(false);
-      }, 100);
+    const tick = () => {
+      cx += (x - cx) * 0.2;
+      cy += (y - cy) * 0.2;
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${cx - 12}px, ${cy - 12}px, 0)`;
+      }
+      raf = requestAnimationFrame(tick);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    
+    const onMove = (e: MouseEvent) => {
+      x = e.clientX;
+      y = e.clientY;
+      if (dotRef.current) dotRef.current.style.opacity = '1';
+      if (!raf) raf = requestAnimationFrame(tick);
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        if (dotRef.current) dotRef.current.style.opacity = '0';
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }, 400);
+    };
+
+    window.addEventListener('mousemove', onMove, { passive: true });
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      clearTimeout(timeoutId);
+      window.removeEventListener('mousemove', onMove);
+      cancelAnimationFrame(raf);
+      clearTimeout(hideTimer);
     };
   }, []);
-
-  // Clean up old trail points
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTrail(prev => prev.filter(point => Date.now() - point.id < 1000));
-    }, 50);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  if (!isMoving || trail.length === 0) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-30">
-      {trail.map((point, index) => (
-        <motion.div
-          key={point.id}
-          className="absolute w-4 h-4 bg-gradient-to-r from-blue-400/40 to-purple-400/40 rounded-full blur-sm"
-          style={{
-            left: point.x - 8,
-            top: point.y - 8,
-          }}
-          initial={{ scale: 1, opacity: 0.8 }}
-          animate={{ 
-            scale: 0,
-            opacity: 0,
-          }}
-          transition={{ 
-            duration: 0.8,
-            delay: index * 0.05,
-            ease: "easeOut"
-          }}
-        />
-      ))}
-    </div>
+    <div
+      ref={dotRef}
+      className="fixed top-0 left-0 w-6 h-6 rounded-full pointer-events-none z-30 bg-gradient-to-r from-cyan-400/40 to-blue-400/40 blur-sm opacity-0 transition-opacity duration-300 will-change-transform"
+    />
   );
 }

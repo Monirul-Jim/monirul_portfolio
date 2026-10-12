@@ -2,8 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Environment, Float, MeshTransmissionMaterial, Sparkles } from "@react-three/drei";
-import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
+import { Environment, Float, Sparkles } from "@react-three/drei";
 import * as THREE from "three";
 
 type Crystal = {
@@ -74,20 +73,14 @@ function CrystalMesh({ crystal, index }: { crystal: Crystal; index: number }) {
         key={index}
       >
         {geometryNode}
-        <MeshTransmissionMaterial
+        <meshPhysicalMaterial
           color={crystal.color}
-          thickness={1.2}
-          roughness={0.05}
-          transmission={1}
-          ior={1.4}
-          chromaticAberration={0.04}
-          anisotropy={0.3}
-          distortion={0.15}
-          distortionScale={0.3}
-          temporalDistortion={0.1}
+          transparent
+          opacity={0.55}
+          roughness={0.1}
+          metalness={0.2}
           clearcoat={1}
-          attenuationColor={crystal.color}
-          attenuationDistance={2.5}
+          envMapIntensity={1.2}
         />
       </mesh>
     </Float>
@@ -135,10 +128,10 @@ export function CrystalField({ mobile }: { mobile: boolean }) {
       <pointLight position={[-10, -5, -5]} intensity={30} color="#a855f7" />
       <pointLight position={[0, 10, -10]} intensity={25} color="#22d3ee" />
 
-      <Environment preset="city" environmentIntensity={0.6} />
+      <Environment preset="city" environmentIntensity={0.6} resolution={64} />
 
       <Sparkles
-        count={mobile ? 60 : 140}
+        count={mobile ? 30 : 70}
         scale={[20, 12, 14]}
         size={2}
         speed={0.25}
@@ -147,18 +140,6 @@ export function CrystalField({ mobile }: { mobile: boolean }) {
       />
 
       <Rig mobile={mobile} />
-
-      {!mobile && (
-        <EffectComposer multisampling={0}>
-          <Bloom
-            intensity={0.6}
-            luminanceThreshold={0.15}
-            luminanceSmoothing={0.9}
-            mipmapBlur
-          />
-          <Vignette eskil={false} offset={0.15} darkness={0.6} />
-        </EffectComposer>
-      )}
     </>
   );
 }

@@ -33,7 +33,7 @@ export function SkillsSection() {
     {
       icon: Palette,
       title: 'Frontend',
-      color: 'from-purple-500 to-purple-600',
+      color: 'from-cyan-500 to-cyan-600',
       skills: [
         { name: 'React', icon: 'react' },
         { name: 'Next.js', icon: 'nextdotjs' },
@@ -48,7 +48,7 @@ export function SkillsSection() {
     {
       icon: Server,
       title: 'Backend',
-      color: 'from-green-500 to-emerald-600',
+      color: 'from-cyan-500 to-blue-600',
       skills: [
         { name: 'Django', icon: 'django' },
         { name: 'Django Rest Framework', icon: 'django' },
@@ -63,7 +63,7 @@ export function SkillsSection() {
     {
       icon: Smartphone,
       title: 'Mobile',
-      color: 'from-orange-500 to-orange-600',
+      color: 'from-blue-500 to-blue-600',
       skills: [
         { name: 'React Native', icon: 'react' },
         { name: 'Flutter', icon: 'flutter' },
@@ -72,7 +72,7 @@ export function SkillsSection() {
     {
       icon: Settings,
       title: 'Tools',
-      color: 'from-red-500 to-rose-600',
+      color: 'from-blue-500 to-blue-600',
       skills: [
         { name: 'Firebase Auth', icon: 'firebase' },
         { name: 'Jira', icon: 'jira' },
@@ -83,7 +83,7 @@ export function SkillsSection() {
     {
       icon: TestTube,
       title: 'Testing',
-      color: 'from-pink-500 to-rose-600',
+      color: 'from-blue-500 to-blue-600',
       skills: [
         { name: 'Jest', icon: 'jest' },
         { name: 'React Testing Library', icon: 'testinglibrary' },
@@ -92,7 +92,7 @@ export function SkillsSection() {
     {
       icon: Database,
       title: 'Database',
-      color: 'from-teal-500 to-emerald-600',
+      color: 'from-cyan-500 to-blue-600',
       skills: [
         { name: 'MongoDB', icon: 'mongodb' },
         { name: 'PostgreSQL', icon: 'postgresql' },
@@ -102,7 +102,7 @@ export function SkillsSection() {
     {
       icon: Cloud,
       title: 'Cloud',
-      color: 'from-sky-500 to-indigo-600',
+      color: 'from-cyan-500 to-blue-600',
       skills: [{ name: 'Docker', icon: 'docker' }],
     },
   ];
@@ -110,11 +110,8 @@ export function SkillsSection() {
   const currentlyLearning = [{ name: 'AWS' }];
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden">
+    <section id="skills" className="py-32 relative overflow-hidden">
       {/* Enhanced background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-blue-500/5 to-cyan-500/5"></div>
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-2xl"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
@@ -131,11 +128,11 @@ export function SkillsSection() {
             viewport={{ once: true }}
             className="inline-block mb-4"
           >
-            <span className="px-4 py-2 bg-gradient-to-r from-purple-500/10 to-blue-500/10 border border-purple-500/20 rounded-full text-sm text-purple-400">
+            <span className="px-3 py-1 border border-cyan-400/30 rounded-full text-xs uppercase tracking-widest text-cyan-300">
               My expertise
             </span>
           </motion.div>
-          <h2 className="text-4xl md:text-6xl mb-8 bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-6xl mb-8 text-foreground">
             Skills & Technologies
           </h2>
           <motion.div
@@ -143,7 +140,7 @@ export function SkillsSection() {
             whileInView={{ width: 120 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             viewport={{ once: true }}
-            className="h-1 bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 mx-auto mb-8 rounded-full"
+            className="h-px bg-cyan-400/60 mx-auto mb-8 rounded-full"
           ></motion.div>
           <p className="text-muted-foreground max-w-3xl mx-auto text-lg leading-relaxed">
             A comprehensive toolkit for building modern, scalable applications across the full stack.
@@ -161,7 +158,7 @@ export function SkillsSection() {
               whileHover={{ scale: 1.03, y: -5 }}
               className="group relative"
             >
-              <div className="bg-gradient-to-br from-card via-card to-card/80 backdrop-blur-sm border border-border/50 rounded-2xl p-8 hover:shadow-2xl hover:border-blue-500/20 transition-all duration-500 h-full">
+              <div className="bg-card/70 border border-border/50 rounded-2xl p-8 hover:shadow-lg shadow-black/20 hover:border-blue-500/20 transition-all duration-500 h-full">
                 <div className="flex items-center gap-4 mb-6">
                   <div
                     className={`w-16 h-16 rounded-2xl bg-gradient-to-r ${category.color} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}
@@ -191,12 +188,9 @@ export function SkillsSection() {
                 </div>
 
                 {/* Decorative elements */}
-                <div className="absolute -top-1 -right-1 w-8 h-8 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-xl blur-sm group-hover:blur-none transition-all duration-300"></div>
-                <div className="absolute -bottom-1 -left-1 w-6 h-6 bg-gradient-to-br from-purple-500/20 to-cyan-500/20 rounded-lg blur-sm group-hover:blur-none transition-all duration-300"></div>
               </div>
 
               {/* Hover background effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10"></div>
             </motion.div>
           ))}
         </div>
@@ -209,11 +203,8 @@ export function SkillsSection() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <div className="relative bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-cyan-500/10 rounded-3xl p-12 border border-blue-500/20 backdrop-blur-sm overflow-hidden">
+          <div className="relative bg-gradient-to-br from-blue-500/10 via-cyan-500/10 to-cyan-500/10 rounded-3xl p-12 border border-blue-500/20 overflow-hidden">
             {/* Background pattern */}
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/5 to-transparent"></div>
-            <div className="absolute top-0 left-1/4 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl"></div>
-            <div className="absolute bottom-0 right-1/4 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl"></div>
 
             <div className="relative z-10">
               <motion.div
@@ -223,10 +214,10 @@ export function SkillsSection() {
                 viewport={{ once: true }}
                 className="flex items-center justify-center gap-4 mb-8"
               >
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl flex items-center justify-center">
+                <div className="w-16 h-16 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-2xl flex items-center justify-center">
                   <BookOpen className="text-blue-400" size={32} />
                 </div>
-                <h3 className="text-3xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                <h3 className="text-3xl text-foreground">
                   Currently Learning
                 </h3>
               </motion.div>
@@ -244,7 +235,7 @@ export function SkillsSection() {
                     whileHover={{ scale: 1.1, y: -5 }}
                     className="group relative"
                   >
-                    <div className="flex items-center gap-4 bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl px-8 py-6 shadow-lg group-hover:shadow-xl group-hover:border-blue-500/30 transition-all duration-300">
+                    <div className="flex items-center gap-4 bg-card/80 border border-border/50 rounded-2xl px-8 py-6 shadow-lg group-hover:shadow-xl group-hover:border-blue-500/30 transition-all duration-300">
                       <Cloud
                         className="text-blue-400 group-hover:scale-110 transition-transform duration-300"
                         size={28}
@@ -255,7 +246,6 @@ export function SkillsSection() {
                     </div>
 
                     {/* Glow effect */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
                   </motion.div>
                 ))}
               </div>

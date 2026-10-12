@@ -8,9 +8,6 @@ export function Footer() {
   return (
     <footer className="relative bg-gradient-to-t from-card via-card to-card/80 border-t border-border/50 py-12 overflow-hidden">
       {/* Background elements */}
-      <div className="absolute inset-0 bg-gradient-to-t from-blue-500/5 to-transparent"></div>
-      <div className="absolute top-0 left-1/4 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 right-1/4 w-48 h-48 bg-purple-500/5 rounded-full blur-2xl"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
@@ -26,7 +23,7 @@ export function Footer() {
               animate={{ scale: [1, 1.3, 1] }}
               transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
             >
-              <Heart className="text-red-400 fill-current" size={20} />
+              <Heart className="text-blue-400 fill-current" size={20} />
             </motion.div>
             <span>
               by{" "}
@@ -35,7 +32,7 @@ export function Footer() {
           </div>
           <p
             className="relative text-lg md:text-xl leading-relaxed text-center lg:text-left  mx-auto lg:mx-0 px-6 py-6 
-  italic text-muted-foreground bg-gradient-to-r from-blue-500/5 via-purple-500/5 to-cyan-500/5 
+  italic text-muted-foreground bg-gradient-to-r from-blue-500/5 via-cyan-500/5 to-cyan-500/5 
   border-l-4 border-blue-400 rounded-md shadow-md"
           >
             “Software development is less about writing perfect code and more

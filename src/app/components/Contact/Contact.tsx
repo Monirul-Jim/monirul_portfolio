@@ -42,11 +42,8 @@ export function ContactSection() {
   ];
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden">
+    <section id="contact" className="py-32 relative overflow-hidden">
       {/* Enhanced background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-purple-500/5 to-cyan-500/5"></div>
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/10 rounded-full blur-2xl"></div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
@@ -63,11 +60,11 @@ export function ContactSection() {
             viewport={{ once: true }}
             className="inline-block mb-4"
           >
-            <span className="px-4 py-2 bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 rounded-full text-sm text-blue-400">
+            <span className="px-3 py-1 border border-cyan-400/30 rounded-full text-xs uppercase tracking-widest text-cyan-300">
               Let's collaborate
             </span>
           </motion.div>
-          <h2 className="text-4xl md:text-6xl mb-8 bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-6xl mb-8 text-foreground">
             Get In Touch
           </h2>
           <motion.div
@@ -75,7 +72,7 @@ export function ContactSection() {
             whileInView={{ width: 100 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             viewport={{ once: true }}
-            className="h-1 bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 mx-auto mb-8 rounded-full"
+            className="h-px bg-cyan-400/60 mx-auto mb-8 rounded-full"
           ></motion.div>
           <p className="text-muted-foreground max-w-3xl mx-auto text-lg leading-relaxed">
             Let's connect and discuss opportunities to work together. I'm always open to 
@@ -92,8 +89,8 @@ export function ContactSection() {
             viewport={{ once: true }}
             className="relative"
           >
-            <div className="bg-gradient-to-br from-card via-card to-card/80 backdrop-blur-sm border border-border/50 rounded-3xl p-10 shadow-2xl">
-              <h3 className="text-3xl mb-8 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+            <div className="bg-card/70 border border-border/50 rounded-3xl p-10 shadow-lg shadow-black/20">
+              <h3 className="text-3xl mb-8 text-foreground">
                 Send a Message
               </h3>
               <form className="space-y-8">
@@ -108,7 +105,7 @@ export function ContactSection() {
                     <input
                       type="text"
                       id="name"
-                      className="w-full px-6 py-4 bg-background/50 backdrop-blur-sm border border-border/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all duration-300"
+                      className="w-full px-6 py-4 bg-background/50 border border-border/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all duration-300"
                       placeholder="Your Name"
                     />
                   </motion.div>
@@ -122,7 +119,7 @@ export function ContactSection() {
                     <input
                       type="email"
                       id="email"
-                      className="w-full px-6 py-4 bg-background/50 backdrop-blur-sm border border-border/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all duration-300"
+                      className="w-full px-6 py-4 bg-background/50 border border-border/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all duration-300"
                       placeholder="your.email@example.com"
                     />
                   </motion.div>
@@ -137,7 +134,7 @@ export function ContactSection() {
                   <input
                     type="text"
                     id="subject"
-                    className="w-full px-6 py-4 bg-background/50 backdrop-blur-sm border border-border/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all duration-300"
+                    className="w-full px-6 py-4 bg-background/50 border border-border/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all duration-300"
                     placeholder="Project Discussion"
                   />
                 </motion.div>
@@ -151,7 +148,7 @@ export function ContactSection() {
                   <textarea
                     id="message"
                     rows={6}
-                    className="w-full px-6 py-4 bg-background/50 backdrop-blur-sm border border-border/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 resize-none transition-all duration-300"
+                    className="w-full px-6 py-4 bg-background/50 border border-border/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 resize-none transition-all duration-300"
                     placeholder="Tell me about your project..."
                   ></textarea>
                 </motion.div>
@@ -163,15 +160,13 @@ export function ContactSection() {
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white py-4 rounded-xl shadow-lg shadow-blue-500/25 transition-all duration-300 font-medium text-lg"
+                  className="w-full bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700 text-white py-4 rounded-xl shadow-lg shadow-blue-500/25 transition-all duration-300 font-medium text-lg"
                 >
                   Send Message
                 </motion.button>
               </form>
               
               {/* Decorative elements */}
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-3xl blur-xl"></div>
-              <div className="absolute -bottom-4 -left-4 w-20 h-20 bg-gradient-to-br from-purple-500/10 to-cyan-500/10 rounded-2xl blur-lg"></div>
             </div>
           </motion.div>
 
@@ -183,8 +178,8 @@ export function ContactSection() {
             viewport={{ once: true }}
             className="space-y-10"
           >
-            <div className="bg-gradient-to-br from-card via-card to-card/80 backdrop-blur-sm border border-border/50 rounded-3xl p-10 shadow-2xl">
-              <h3 className="text-3xl mb-8 bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+            <div className="bg-card/70 border border-border/50 rounded-3xl p-10 shadow-lg shadow-black/20">
+              <h3 className="text-3xl mb-8 text-foreground">
                 Let's Connect
               </h3>
               <p className="text-muted-foreground mb-10 text-lg leading-relaxed">
@@ -203,9 +198,9 @@ export function ContactSection() {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
                   whileHover={{ x: 10, scale: 1.02 }}
-                  className="group flex items-center gap-6 p-6 bg-gradient-to-r from-card/80 to-card/60 backdrop-blur-sm border border-border/50 rounded-2xl hover:border-blue-400/50 hover:shadow-lg transition-all duration-300"
+                  className="group flex items-center gap-6 p-6 bg-card/70 border border-border/50 rounded-2xl hover:border-blue-400/50 hover:shadow-lg transition-all duration-300"
                 >
-                  <div className="w-16 h-16 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <div className="w-16 h-16 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <info.icon className="text-blue-400 group-hover:text-blue-300 transition-colors duration-300" size={24} />
                   </div>
                   <div>
@@ -216,8 +211,8 @@ export function ContactSection() {
               ))}
             </div>
 
-            <div className="bg-gradient-to-br from-card via-card to-card/80 backdrop-blur-sm border border-border/50 rounded-3xl p-8 shadow-xl">
-              <h4 className="text-2xl mb-8 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+            <div className="bg-card/70 border border-border/50 rounded-3xl p-8 shadow-xl">
+              <h4 className="text-2xl mb-8 text-foreground">
                 Follow Me
               </h4>
               <div className="flex gap-6">
@@ -229,9 +224,9 @@ export function ContactSection() {
                     whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     viewport={{ once: true }}
-                    whileHover={{ scale: 1.2, y: -5, rotate: 5 }}
+                    whileHover={{ scale: 1.2, y: -5 }}
                     whileTap={{ scale: 0.9 }}
-                    className={`w-16 h-16 bg-gradient-to-br from-card/80 to-card/60 border border-border/50 rounded-2xl flex items-center justify-center text-muted-foreground hover:border-blue-500/30 hover:shadow-lg transition-all duration-300`}
+                    className={`w-16 h-16 bg-card/70 border border-border/50 rounded-2xl flex items-center justify-center text-muted-foreground hover:border-blue-500/30 hover:shadow-lg transition-all duration-300`}
                     aria-label={social.label}
                   >
                     <social.icon size={24} />
